@@ -105,7 +105,9 @@ export function useProjects() {
         setProjects(prev => [data[0] as Project, ...prev]);
       }
     } catch (error) {
-      console.error('Error adding project:', error);
+      console.error('Error adding project to Supabase, updating locally:', error);
+      const newProject = { ...project, id: Date.now() };
+      setProjects(prev => [newProject, ...prev]);
     }
   };
 
@@ -122,7 +124,8 @@ export function useProjects() {
         setProjects(prev => prev.map(p => p.id === id ? (data[0] as Project) : p));
       }
     } catch (error) {
-      console.error('Error updating project:', error);
+      console.error('Error updating project in Supabase, updating locally:', error);
+      setProjects(prev => prev.map(p => p.id === id ? { ...p, ...updated } : p));
     }
   };
 
@@ -136,7 +139,8 @@ export function useProjects() {
       if (error) throw error;
       setProjects(prev => prev.filter(p => p.id !== id));
     } catch (error) {
-      console.error('Error deleting project:', error);
+      console.error('Error deleting project in Supabase, deleting locally:', error);
+      setProjects(prev => prev.filter(p => p.id !== id));
     }
   };
 

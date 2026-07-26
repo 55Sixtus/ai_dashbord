@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Download, FileText } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useContent } from '@/hooks/useContent';
 
@@ -33,13 +33,14 @@ const initialHeroContent = {
   name: "Ezirim Sixtus",
   role: "Software Engineer & Tech Lead",
   image: "https://i.ibb.co/FkrYpFL8/5d8e81b8-b3da-4e31-94be-1b747d50d5b7.png",
-  status: "Available for Work"
+  status: "Available for Work",
+  cvUrl: "https://i.ibb.co/kV7fszGF/Blue-Web-Developer-Resume.png"
 };
 
 export function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const { content } = useContent('hero', initialHeroContent);
-  const { slides, trustIndicators, name, role, image, status } = content;
+  const { slides, trustIndicators, name, role, image, status, cvUrl = "https://i.ibb.co/kV7fszGF/Blue-Web-Developer-Resume.png" } = content;
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -93,21 +94,31 @@ export function Hero() {
                     {slide.description}
                   </p>
                   
-                  <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                  <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3">
                     <a 
                       href={slide.cta1 === "Hire Me" ? "https://wa.me/2348120678052" : "#contact"} 
                       target={slide.cta1 === "Hire Me" ? "_blank" : undefined}
                       rel={slide.cta1 === "Hire Me" ? "noopener noreferrer" : undefined}
-                      className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-full font-heading font-semibold transition-all transform hover:-translate-y-1 shadow-lg shadow-primary/30 flex items-center justify-center gap-2 text-lg"
+                      className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white px-7 py-3.5 rounded-full font-heading font-semibold transition-all transform hover:-translate-y-1 shadow-lg shadow-primary/30 flex items-center justify-center gap-2 text-base md:text-lg"
                     >
                       {slide.cta1}
                       <ArrowRight size={20} />
                     </a>
                     <a 
                       href="#portfolio" 
-                      className="w-full sm:w-auto bg-white dark:bg-white/10 dark:text-white border border-gray-200 dark:border-white/20 hover:bg-gray-50 dark:hover:bg-white/20 text-navy px-8 py-4 rounded-full font-heading font-semibold transition-all flex items-center justify-center text-lg"
+                      className="w-full sm:w-auto bg-white dark:bg-white/10 dark:text-white border border-gray-200 dark:border-white/20 hover:bg-gray-50 dark:hover:bg-white/20 text-navy px-7 py-3.5 rounded-full font-heading font-semibold transition-all flex items-center justify-center text-base md:text-lg"
                     >
                       {slide.cta2}
+                    </a>
+                    <a 
+                      href={cvUrl}
+                      download="Ezirim_Sixtus_CV.png"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full sm:w-auto bg-accent/15 hover:bg-accent/25 text-navy dark:text-accent border border-accent/40 px-6 py-3.5 rounded-full font-heading font-semibold transition-all flex items-center justify-center gap-2 text-base shadow-sm hover:scale-105"
+                    >
+                      <Download size={18} />
+                      Download CV
                     </a>
                   </div>
                 </motion.div>

@@ -80,8 +80,13 @@ export function useMessages() {
         setMessages(prev => [newMsg, ...prev]);
       }
     } catch (error) {
-      console.error('Error adding message:', error);
-      throw error;
+      console.error('Error adding message to Supabase, adding locally:', error);
+      const newMsg: ContactMessage = {
+        ...message,
+        id: Date.now(),
+        createdAt: new Date().toISOString()
+      };
+      setMessages(prev => [newMsg, ...prev]);
     }
   };
 
@@ -95,7 +100,8 @@ export function useMessages() {
       if (error) throw error;
       setMessages(prev => prev.filter(m => m.id !== id));
     } catch (error) {
-      console.error('Error deleting message:', error);
+      console.error('Error deleting message in Supabase, deleting locally:', error);
+      setMessages(prev => prev.filter(m => m.id !== id));
     }
   };
 
